@@ -129,7 +129,7 @@
     "profile": "Профіль",
     "comingSoon": "Цей розділ скоро з'явиться"
   },
-    "lessons": {
+  "lessons": {
     "title": "Заняття",
     "subtitle": "Твій розклад",
     "upcoming": "Майбутні",
@@ -150,6 +150,53 @@
       "completed": "Проведено",
       "cancelled": "Скасовано",
       "canceled": "Скасовано"
+    }
+  },
+  "deck": {
+    "tabTitle": "Колоди",
+    "title": "Мої колоди",
+    "subtitle": "Створюй колоди та вчи їх щодня",
+    "create": "Нова колода",
+    "searchLabel": "Пошук колод",
+    "sortRecent": "Нові",
+    "sortName": "А–Я",
+    "sortDue": "Повторення",
+    "cardsCount": "Карток: {{count}}",
+    "dueCount": "На повторення: {{count}}",
+    "emptyTitle": "Колод ще немає",
+    "emptyDesc": "Створи першу колоду, щоб почати вчити картки.",
+    "noResultsTitle": "Нічого не знайдено",
+    "noResultsDesc": "Спробуй змінити пошуковий запит.",
+    "errorTitle": "Не вдалося завантажити колоди",
+    "deleteTitle": "Видалити колоду?",
+    "deleteMessage": "Колода «{{name}}» і всі її картки будуть видалені назавжди.",
+    "formCreateTitle": "Нова колода",
+    "formEditTitle": "Редагувати колоду",
+    "nameLabel": "Назва",
+    "descriptionLabel": "Опис (необов'язково)",
+    "colorLabel": "Колір",
+    "iconLabel": "Іконка",
+    "saveCreate": "Створити колоду",
+    "saveEdit": "Зберегти зміни",
+    "close": "Закрити",
+    "nameTooLong": "Назва занадто довга (до 80 символів)",
+    "descriptionTooLong": "Опис занадто довгий (до 200 символів)",
+    "colors": {
+      "purple": "Фіолетовий",
+      "green": "Зелений",
+      "amber": "Бурштиновий",
+      "rose": "Червоний",
+      "slate": "Сірий"
+    },
+    "icons": {
+      "book-open": "Книга",
+      "graduation-cap": "Навчання",
+      "code": "Код",
+      "globe": "Мови",
+      "briefcase": "Робота",
+      "music": "Музика",
+      "heart": "Улюблене",
+      "lightbulb": "Ідеї"
     }
   }
 }

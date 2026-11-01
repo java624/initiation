@@ -129,7 +129,7 @@
     "profile": "Profile",
     "comingSoon": "This section is coming soon"
   },
-    "lessons": {
+  "lessons": {
     "title": "Lessons",
     "subtitle": "Your schedule",
     "upcoming": "Upcoming",
@@ -150,6 +150,53 @@
       "completed": "Completed",
       "cancelled": "Cancelled",
       "canceled": "Cancelled"
+    }
+  },
+  "deck": {
+    "tabTitle": "Decks",
+    "title": "My decks",
+    "subtitle": "Create decks and study them every day",
+    "create": "New deck",
+    "searchLabel": "Search decks",
+    "sortRecent": "Newest",
+    "sortName": "A–Z",
+    "sortDue": "Due",
+    "cardsCount": "Cards: {{count}}",
+    "dueCount": "Due: {{count}}",
+    "emptyTitle": "No decks yet",
+    "emptyDesc": "Create your first deck to start studying cards.",
+    "noResultsTitle": "Nothing found",
+    "noResultsDesc": "Try a different search.",
+    "errorTitle": "Could not load decks",
+    "deleteTitle": "Delete deck?",
+    "deleteMessage": "The deck “{{name}}” and all its cards will be deleted permanently.",
+    "formCreateTitle": "New deck",
+    "formEditTitle": "Edit deck",
+    "nameLabel": "Name",
+    "descriptionLabel": "Description (optional)",
+    "colorLabel": "Color",
+    "iconLabel": "Icon",
+    "saveCreate": "Create deck",
+    "saveEdit": "Save changes",
+    "close": "Close",
+    "nameTooLong": "Name is too long (up to 80 characters)",
+    "descriptionTooLong": "Description is too long (up to 200 characters)",
+    "colors": {
+      "purple": "Purple",
+      "green": "Green",
+      "amber": "Amber",
+      "rose": "Red",
+      "slate": "Gray"
+    },
+    "icons": {
+      "book-open": "Book",
+      "graduation-cap": "Study",
+      "code": "Code",
+      "globe": "Languages",
+      "briefcase": "Work",
+      "music": "Music",
+      "heart": "Favorites",
+      "lightbulb": "Ideas"
     }
   }
 }

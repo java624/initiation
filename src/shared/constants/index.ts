@@ -1,4 +1,6 @@
 export const ROUTES = {
+  LOGIN: '/login',
+  DECK_FORM: '/deck-form',
   AUTH: {
     SIGN_IN: '/(auth)/sign-in',
     SIGN_UP: '/(auth)/sign-up',
