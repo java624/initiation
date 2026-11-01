@@ -19,7 +19,7 @@ import '@/shared/lib/i18n';
 SplashScreen.preventAutoHideAsync();
 
 function RootContent() {
-  const { isDark } = useTheme();
+  const { isDark, colors } = useTheme();
   const { isAuthenticated } = useAuth();
   const { isIntroVisible, canFinishIntro, shortenIntro, handleIntroFinished } = useAppIntro();
 
@@ -39,7 +39,12 @@ function RootContent() {
   return (
     <>
       <StatusBar style={isDark ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false }}>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
         <Stack.Protected guard={isAuthenticated}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="deck/[id]" />

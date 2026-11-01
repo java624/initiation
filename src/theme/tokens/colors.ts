@@ -50,6 +50,13 @@ export interface SemanticColors {
   card: string;
   overlay: string;
   transparent: string;
+
+  // Скляний ефект (Liquid Glass / Frosted Glass)
+  glassBackground: string;
+  glassBorder: string;
+  glassTintStart: string;
+  glassTintEnd: string;
+  glassRimLight: string;
 }
 
 export const lightColors: SemanticColors = {
@@ -94,6 +101,13 @@ export const lightColors: SemanticColors = {
   card: palette.warmSurface,
   overlay: 'rgba(31, 32, 36, 0.45)',
   transparent: palette.transparent,
+
+  // Скляний ефект для світлої теми
+  glassBackground: 'rgba(255, 255, 255, 0.82)',
+  glassBorder: 'rgba(31, 32, 36, 0.06)',
+  glassTintStart: 'rgba(255, 255, 255, 0.85)',
+  glassTintEnd: 'rgba(250, 248, 245, 0.95)',
+  glassRimLight: 'rgba(94, 7, 126, 0.15)',
 };
 
 export const darkColors: SemanticColors = {
@@ -138,4 +152,11 @@ export const darkColors: SemanticColors = {
   card: palette.darkSurface,
   overlay: 'rgba(0, 0, 0, 0.7)',
   transparent: palette.transparent,
+
+  // Скляний ефект для темної теми
+  glassBackground: 'rgba(22, 24, 29, 0.78)',
+  glassBorder: 'rgba(255, 255, 255, 0.08)',
+  glassTintStart: 'rgba(25, 27, 32, 0.75)',
+  glassTintEnd: 'rgba(18, 19, 22, 0.94)',
+  glassRimLight: 'rgba(157, 59, 196, 0.35)',
 };

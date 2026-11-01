@@ -5,7 +5,7 @@ export const useStyles = makeStyles(({ colors, spacing, radius, typography, shad
   container: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
-    paddingBottom: spacing.xl,
+    paddingBottom: spacing.sm,
     gap: spacing.lg,
     maxWidth: 600,
     width: '100%',

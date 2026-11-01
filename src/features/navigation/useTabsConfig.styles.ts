@@ -1,18 +1,14 @@
 import { makeStyles } from '@/theme/makeStyles';
 import { fontFamilies } from '@/theme/tokens/typography';
 
-export const useStyles = makeStyles(({ colors, spacing, radius, typography }) => ({
+export const useStyles = makeStyles(({ colors, spacing, typography }) => ({
+  sceneContainer: {
+    backgroundColor: colors.background,
+  },
   tabBar: {
     paddingTop: spacing.xs,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.transparent,
     borderTopWidth: 0,
-    borderTopLeftRadius: radius.xl,
-    borderTopRightRadius: radius.xl,
-    shadowColor: colors.textPrimary,
-    shadowOffset: { width: 0, height: -6 },
-    shadowOpacity: 0.06,
-    shadowRadius: 16,
-    elevation: 12,
   },
   tabLabel: {
     ...typography.small,

@@ -16,6 +16,7 @@ export const useTabsConfig = () => {
       tabBarInactiveTintColor: colors.textTertiary,
       tabBarStyle: styles.tabBar,
       tabBarLabelStyle: styles.tabLabel,
+      sceneContainerStyle: styles.sceneContainer,
     },
     // Вкладки учня приховані для вчителя й адміна
     studentOnlyHref: isStudent ? undefined : null,
