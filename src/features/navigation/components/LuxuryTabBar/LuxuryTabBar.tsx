@@ -1,7 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '@/theme';
 import { LuxuryTabItem } from './LuxuryTabItem';
@@ -15,18 +14,13 @@ export const LuxuryTabBar = ({
   navigateToTab,
   insets: propInsets,
 }: LuxuryTabBarProps) => {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const screenInsets = useSafeAreaInsets();
   const effectiveBottomInset = Math.max(propInsets?.bottom ?? 0, screenInsets.bottom, 12);
   const styles = useStyles({ bottomInset: effectiveBottomInset });
 
   return (
     <View style={styles.outerContainer}>
-      <BlurView
-        intensity={isDark ? 65 : 75}
-        tint={isDark ? 'dark' : 'light'}
-        style={styles.blurBackground}
-      />
       <LinearGradient
         colors={[colors.glassTintStart, colors.glassTintEnd]}
         start={{ x: 0, y: 0 }}

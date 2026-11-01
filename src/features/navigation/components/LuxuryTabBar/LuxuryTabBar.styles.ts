@@ -7,7 +7,6 @@ interface StyleProps {
 
 type TabBarStyles = {
   outerContainer: ViewStyle;
-  blurBackground: ViewStyle;
   gradientOverlay: ViewStyle;
   topRimHighlight: ViewStyle;
   tabsRow: ViewStyle;
@@ -26,13 +25,6 @@ export const useStyles = makeStyles<TabBarStyles, StyleProps>(({ colors, spacing
     shadowOpacity: 0.04,
     shadowRadius: 12,
     elevation: 8,
-  },
-  blurBackground: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
   },
   gradientOverlay: {
     position: 'absolute',
