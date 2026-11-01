@@ -1,23 +1,15 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
-import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
 import { CalendarDays, ClipboardList, Home, Layers, User } from 'lucide-react-native';
-import { useTabsConfig } from '@/features/navigation';
+import { LuxuryTabBar, useTabsConfig } from '@/features/navigation';
 
 export default function TabsLayout() {
   const { t } = useTranslation();
   const { screenOptions, studentOnlyHref } = useTabsConfig();
 
   return (
-    <Tabs
-      screenOptions={screenOptions}
-      screenListeners={{
-        tabPress: () => {
-          Haptics.selectionAsync().catch(() => undefined);
-        },
-      }}
-    >
+    <Tabs tabBar={(props) => <LuxuryTabBar {...props} />} screenOptions={screenOptions}>
       <Tabs.Screen
         name="index"
         options={{
