@@ -7,6 +7,7 @@ module.exports = [
     rules: {
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'react-hooks/immutability': 'off',
+      'react-hooks/purity': 'off',
     },
   },
 ];

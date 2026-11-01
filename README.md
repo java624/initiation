@@ -1,8 +1,47 @@
-# Welcome to your Expo app 👋
+# NovaFlow: Кроки 🚀
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Мобільний клієнт для платформи NovaFlow: інтервальне повторення слів (SM-2), фокус-таймер Pomodoro, трекер серій (streak), розклад та кабінет учня.
+Стек: Expo SDK 58, React Native 0.88, React 19, Expo Router, TypeScript (strict), Zustand, TanStack Query, Supabase.
 
-## Get started
+---
+
+## 🚀 Запуск проєкту
+
+### 1. Системні вимоги
+
+- **Node.js**: `>= 22.13` (або `24.3+`, або `26`). Перевірка: `node -v`
+- **Менеджер пакетів**: `pnpm` (версія 11+/12)
+- **Expo Go**: додаток на телефоні або емуляторі має бути версії для **Expo SDK 58**.
+
+### 2. Встановлення залежностей
+
+```bash
+pnpm install
+```
+
+### 3. Запуск застосунку
+
+```bash
+# Старт розробки (очищення кешу + запуск)
+npx expo start -c
+
+# Запуск одразу на підключеному Android-емуляторі
+npx expo start -c --android
+```
+
+> **Важливо для Expo Go:** переконайтеся, що на вашому фізичному пристрої або в емуляторі встановлено Expo Go саме під SDK 58. Якщо версії різняться, Expo CLI запропонує автоматично оновити додаток.
+
+### 4. Перевірка якості коду та тести
+
+```bash
+npx tsc --noEmit    # перевірка типів TypeScript
+npx expo lint       # перевірка лінтером ESLint
+npx jest            # запуск unit-тестів (SM-2, колоди, схеми)
+```
+
+---
+
+## Get started (Expo Starter Reference)
 
 1. Install dependencies
 

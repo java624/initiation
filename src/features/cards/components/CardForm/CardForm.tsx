@@ -68,7 +68,9 @@ export const CardForm = ({ deckId, cardId }: CardFormProps) => {
         <View style={styles.buttons}>
           <Pressable
             style={[styles.submit, form.isSubmitting && styles.submitDisabled]}
-            onPress={form.onSubmit}
+            onPress={() => {
+              void form.onSubmit();
+            }}
             disabled={form.isSubmitting}
             accessibilityRole="button"
             accessibilityLabel={form.isEdit ? t('card.saveEdit') : t('card.saveCreate')}
@@ -84,7 +86,9 @@ export const CardForm = ({ deckId, cardId }: CardFormProps) => {
           {form.isEdit ? null : (
             <Pressable
               style={styles.secondary}
-              onPress={form.onSubmitAndNext}
+              onPress={() => {
+                void form.onSubmitAndNext();
+              }}
               disabled={form.isSubmitting}
               accessibilityRole="button"
               accessibilityLabel={t('card.saveAndNext')}

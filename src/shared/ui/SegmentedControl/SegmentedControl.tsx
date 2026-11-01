@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { LayoutChangeEvent, Pressable, View } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { makeStyles } from '@/theme/makeStyles';
 import { fontFamilies } from '@/theme/tokens/typography';
@@ -18,7 +14,7 @@ export interface SegmentedOption<T extends string> {
 }
 
 interface SegmentedControlProps<T extends string> {
-  options: ReadonlyArray<SegmentedOption<T>>;
+  options: readonly SegmentedOption<T>[];
   value: T;
   onChange: (value: T) => void;
 }
@@ -35,8 +31,7 @@ export function SegmentedControl<T extends string>({
     0,
     options.findIndex((option) => option.value === value),
   );
-  const segmentWidth =
-    containerWidth > 0 ? (containerWidth - PADDING * 2) / options.length : 0;
+  const segmentWidth = containerWidth > 0 ? (containerWidth - PADDING * 2) / options.length : 0;
 
   const x = useSharedValue(0);
   const w = useSharedValue(0);
@@ -78,9 +73,7 @@ export function SegmentedControl<T extends string>({
             accessibilityRole="button"
             accessibilityState={{ selected: isActive }}
           >
-            <Text style={[styles.label, isActive && styles.labelActive]}>
-              {option.label}
-            </Text>
+            <Text style={[styles.label, isActive && styles.labelActive]}>{option.label}</Text>
           </Pressable>
         );
       })}

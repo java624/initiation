@@ -79,7 +79,9 @@ export const DeckForm = ({ deckId }: DeckFormProps) => {
 
         <Pressable
           style={[styles.submit, form.isSubmitting && styles.submitDisabled]}
-          onPress={form.onSubmit}
+          onPress={() => {
+            void form.onSubmit();
+          }}
           disabled={form.isSubmitting}
           accessibilityRole="button"
           accessibilityLabel={form.isEdit ? t('deck.saveEdit') : t('deck.saveCreate')}
