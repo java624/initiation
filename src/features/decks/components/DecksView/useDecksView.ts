@@ -21,9 +21,8 @@ export const useDecksView = () => {
     router.push(ROUTES.DECK_FORM);
   };
 
-  // Тимчасово: тап по колоді відкриває редагування. Згодом відкриватиме картки.
   const handleOpen = (id: string) => {
-    router.push({ pathname: ROUTES.DECK_FORM, params: { id } });
+    router.push({ pathname: ROUTES.DECK_DETAILS, params: { id } });
   };
 
   const handleDelete = (id: string) => {

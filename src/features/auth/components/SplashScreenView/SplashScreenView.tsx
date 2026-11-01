@@ -1,42 +1,77 @@
-import React, { useEffect } from 'react';
-import { View } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-  withSpring,
-} from 'react-native-reanimated';
+import React from 'react';
+import { Pressable, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useTranslation } from 'react-i18next';
+import { useTheme } from '@/theme';
+import { Text } from '@/shared/ui/Text';
 import { useStyles } from './SplashScreenView.styles';
+import { SplashScreenViewProps } from './SplashScreenView.types';
+import { useSplashScreen } from './useSplashScreen';
 
 const logoSource = require('@/../assets/images/novaflow-logo.png');
 
-export const SplashScreenView = () => {
+export const SplashScreenView = ({
+  canFinish,
+  shorten = false,
+  onFinished,
+}: SplashScreenViewProps) => {
   const styles = useStyles();
-  const opacity = useSharedValue(0);
-  const scale = useSharedValue(0.9);
-
-  useEffect(() => {
-    opacity.value = withTiming(1, { duration: 600 });
-    scale.value = withSpring(1, { damping: 14, stiffness: 90 });
-  }, [opacity, scale]);
-
-  const animatedStyle = useAnimatedStyle(() => ({
-    opacity: opacity.value,
-    transform: [{ scale: scale.value }],
-  }));
+  const { colors } = useTheme();
+  const { t } = useTranslation();
+  const animation = useSplashScreen({ canFinish, shorten, onFinished });
 
   return (
     <View style={styles.container}>
-      <Animated.View style={[styles.logoContainer, animatedStyle]}>
-        <View style={styles.glow} />
-        <Image
-          source={logoSource}
-          style={styles.logo}
-          contentFit="contain"
-          transition={200}
-        />
-      </Animated.View>
+      <Pressable
+        style={styles.pressable}
+        onPress={animation.handleSkip}
+        accessibilityRole="image"
+        accessibilityLabel={t('auth.introA11y')}
+        accessibilityHint={t('auth.skipIntroA11y')}
+      >
+        <Animated.View style={[styles.content, animation.contentStyle]}>
+          <LinearGradient
+            colors={[colors.accentSubtle, colors.background]}
+            style={styles.glow}
+            pointerEvents="none"
+          />
+          <Animated.View
+            pointerEvents="none"
+            style={[styles.orb, styles.orbPrimary, animation.orbPrimaryStyle]}
+          />
+          <Animated.View
+            pointerEvents="none"
+            style={[styles.orb, styles.orbSecondary, animation.orbSecondaryStyle]}
+          />
+
+          <View style={styles.markStage}>
+            <Animated.View style={[styles.ring, animation.ringStyle]} />
+            <Animated.View style={[styles.glowBlob, animation.glowStyle]} />
+            <Animated.View style={[styles.mark, animation.logoStyle]}>
+              <Image source={logoSource} style={styles.logo} contentFit="contain" />
+            </Animated.View>
+          </View>
+
+          <View style={styles.copy}>
+            <Animated.View style={animation.wordmarkStyle}>
+              <Text variant="h1" color="primary" style={styles.brandName}>
+                {t('auth.brandName')}
+              </Text>
+            </Animated.View>
+            <Animated.View style={animation.taglineStyle}>
+              <Text variant="subtitle" color="secondary" style={styles.tagline}>
+                {t('auth.tagline')}
+              </Text>
+            </Animated.View>
+          </View>
+
+          <View style={styles.progressTrack}>
+            <Animated.View style={[styles.progressFill, animation.progressStyle]} />
+          </View>
+        </Animated.View>
+      </Pressable>
     </View>
   );
 };

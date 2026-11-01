@@ -46,7 +46,9 @@
     "freeTrial": "Free trial lesson",
     "freeTrialA11y": "Free trial lesson on the website",
     "viewDemo": "View demo",
-    "languageSwitch": "Interface language"
+    "languageSwitch": "Interface language",
+    "introA11y": "NovaFlow. Your space for learning languages",
+    "skipIntroA11y": "Continue to sign in"
   },
   "onboarding": {
     "welcomeBadge": "NovaFlow Ecosystem",
@@ -198,5 +200,34 @@
       "heart": "Favorites",
       "lightbulb": "Ideas"
     }
+  },
+  "card": {
+    "listTitle": "Cards · {{count}}",
+    "add": "Add",
+    "emptyTitle": "No cards in this deck yet",
+    "emptyDesc": "Add your first card to start studying.",
+    "errorTitle": "Could not load cards",
+    "due": "Review",
+    "deleteTitle": "Delete card?",
+    "deleteMessage": "The card “{{front}}” will be deleted permanently.",
+    "formCreateTitle": "New card",
+    "formEditTitle": "Edit card",
+    "frontLabel": "Front side",
+    "backLabel": "Back side",
+    "exampleLabel": "Example (optional)",
+    "saveCreate": "Save card",
+    "saveEdit": "Save changes",
+    "saveAndNext": "Save and add another",
+    "close": "Close",
+    "textTooLong": "Text is too long (up to 500 characters)"
+  },
+  "deckDetails": {
+    "back": "Back",
+    "edit": "Edit deck",
+    "study": "Start studying",
+    "studySoon": "Study session is coming soon",
+    "notFound": "Deck not found",
+    "statCards": "Cards",
+    "statDue": "Due"
   }
 }

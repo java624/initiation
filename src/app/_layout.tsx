@@ -12,7 +12,7 @@ import {
   Manrope_800ExtraBold,
 } from '@expo-google-fonts/manrope';
 import { ThemeProvider, useTheme } from '@/theme';
-import { useAuth, SplashScreenView } from '@/features/auth';
+import { useAppIntro, useAuth, SplashScreenView } from '@/features/auth';
 import { queryClient } from '@/shared/lib/queryClient';
 import '@/shared/lib/i18n';
 
@@ -20,15 +20,20 @@ SplashScreen.preventAutoHideAsync();
 
 function RootContent() {
   const { isDark } = useTheme();
-  const { isInitialized, isAuthenticated, restoreSession } = useAuth();
+  const { isAuthenticated } = useAuth();
+  const { isIntroVisible, canFinishIntro, shortenIntro, handleIntroFinished } = useAppIntro();
 
-  useEffect(() => {
-    restoreSession();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  if (!isInitialized) {
-    return <SplashScreenView />;
+  if (isIntroVisible) {
+    return (
+      <>
+        <StatusBar style={isDark ? 'light' : 'dark'} />
+        <SplashScreenView
+          canFinish={canFinishIntro}
+          shorten={shortenIntro}
+          onFinished={handleIntroFinished}
+        />
+      </>
+    );
   }
 
   return (
@@ -37,7 +42,9 @@ function RootContent() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={isAuthenticated}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="deck/[id]" />
           <Stack.Screen name="deck-form" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="card-form" options={{ presentation: 'modal' }} />
         </Stack.Protected>
         <Stack.Protected guard={!isAuthenticated}>
           <Stack.Screen name="login" />
