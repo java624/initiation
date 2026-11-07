@@ -7,6 +7,7 @@ import { Text } from '@/shared/ui/Text';
 import { useThemeController } from '@/theme';
 import { useAuth, UserRole } from '@/features/auth';
 import { useDashboardData } from '../../hooks/useDashboardData';
+import { TeacherDashboard } from '../TeacherDashboard';
 import { useStyles } from '../MainDashboard/MainDashboard.styles';
 import { MainDashboardProps } from '../MainDashboard/MainDashboard.types';
 
@@ -15,9 +16,14 @@ export const StaffDashboard = ({ onSignOut }: MainDashboardProps) => {
   const { t } = useTranslation();
   const { user, signOut } = useAuth();
   const { mode, setMode, isDark } = useThemeController();
-  const { teacherData, adminData } = useDashboardData();
+  const { adminData } = useDashboardData();
 
   const currentRole: UserRole = user?.role ?? 'student';
+
+  // Для викладача відображаємо повноцінний кабінет викладача (як на сайті novaflow-school.com/teacher)
+  if (currentRole === 'teacher') {
+    return <TeacherDashboard onSignOut={onSignOut} />;
+  }
 
   const handleToggleTheme = () => {
     if (mode === 'system') {
@@ -67,12 +73,7 @@ export const StaffDashboard = ({ onSignOut }: MainDashboardProps) => {
               label={isDark ? '☀️ Light' : '🌙 Dark'}
               onPress={handleToggleTheme}
             />
-            <Button
-              variant="ghost"
-              size="sm"
-              label={t('auth.logout')}
-              onPress={handleSignOut}
-            />
+            <Button variant="ghost" size="sm" label={t('auth.logout')} onPress={handleSignOut} />
           </View>
         </View>
 
@@ -93,109 +94,44 @@ export const StaffDashboard = ({ onSignOut }: MainDashboardProps) => {
           </View>
         </View>
 
-        {/* 👨‍🏫 ROLE: TEACHER EXPERIENCE (Live data from DB) */}
-        {currentRole === 'teacher' && (
-          <>
-            <View style={styles.grid}>
-              <View style={styles.statCard}>
-                <Text variant="h1" style={styles.statIcon}>📚</Text>
-                <Text style={styles.statValue}>
-                  {teacherData ? teacherData.myPacketsCount : 0}
-                </Text>
-                <Text style={styles.statLabel}>Створених колод</Text>
-              </View>
+        {/* ⚡ ROLE: ADMIN EXPERIENCE */}
+        <View style={styles.grid}>
+          <View style={styles.statCard}>
+            <Text variant="h1" style={styles.statIcon}>
+              👥
+            </Text>
+            <Text style={styles.statValue}>{adminData ? adminData.totalProfilesCount : 0}</Text>
+            <Text style={styles.statLabel}>Користувачів</Text>
+          </View>
 
-              <View style={styles.statCard}>
-                <Text variant="h1" style={styles.statIcon}>👥</Text>
-                <Text style={styles.statValue}>
-                  {teacherData ? teacherData.studentsCount : 0}
-                </Text>
-                <Text style={styles.statLabel}>Учнів на курсі</Text>
-              </View>
+          <View style={styles.statCard}>
+            <Text variant="h1" style={styles.statIcon}>
+              📦
+            </Text>
+            <Text style={styles.statValue}>{adminData ? adminData.totalPacketsCount : 0}</Text>
+            <Text style={styles.statLabel}>Всього колод</Text>
+          </View>
 
-              <View style={styles.statCard}>
-                <Text variant="h1" style={styles.statIcon}>📝</Text>
-                <Text style={styles.statValue}>
-                  {teacherData ? teacherData.pendingHomeworksToCheck : 0}
-                </Text>
-                <Text style={styles.statLabel}>ДЗ на перевірку</Text>
-              </View>
+          <View style={styles.statCard}>
+            <Text variant="h1" style={styles.statIcon}>
+              🎓
+            </Text>
+            <Text style={styles.statValue}>{adminData ? adminData.totalLessonsCount : 0}</Text>
+            <Text style={styles.statLabel}>Всього уроків</Text>
+          </View>
+        </View>
+
+        <Text style={styles.sectionTitle}>Панель адміністратора NovaFlow</Text>
+        <View style={styles.actionCard}>
+          <View style={styles.actionCardRow}>
+            <View style={styles.actionCardInfo}>
+              <Text variant="h3">Синхронізація з веб-платформою</Text>
+              <Text variant="caption" color="secondary">
+                Усі бази даних підключені та працюють у режимі реального часу
+              </Text>
             </View>
-
-            <Text style={styles.sectionTitle}>🗓 Найближчі уроки з учнями</Text>
-            {teacherData?.upcomingLessons && teacherData.upcomingLessons.length > 0 ? (
-              teacherData.upcomingLessons.map((l) => (
-                <View key={`lesson-${l.id}`} style={styles.actionCard}>
-                  <View style={styles.actionCardRow}>
-                    <View style={styles.actionCardInfo}>
-                      <Text variant="h3">{l.title}</Text>
-                      <Text variant="caption" color="secondary">
-                        {new Date(l.start_time).toLocaleString('uk-UA', {
-                          day: 'numeric',
-                          month: 'short',
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })}
-                      </Text>
-                    </View>
-                  </View>
-                </View>
-              ))
-            ) : (
-              <View style={styles.actionCard}>
-                <View style={styles.actionCardInfo}>
-                  <Text variant="h3">Немає запланованих уроків</Text>
-                  <Text variant="caption" color="secondary">
-                    Усі уроки з бази даних відображатимуться тут
-                  </Text>
-                </View>
-              </View>
-            )}
-          </>
-        )}
-
-        {/* ⚡ ROLE: ADMIN EXPERIENCE (Live data from DB) */}
-        {currentRole === 'admin' && (
-          <>
-            <View style={styles.grid}>
-              <View style={styles.statCard}>
-                <Text variant="h1" style={styles.statIcon}>👥</Text>
-                <Text style={styles.statValue}>
-                  {adminData ? adminData.totalProfilesCount : 0}
-                </Text>
-                <Text style={styles.statLabel}>Користувачів</Text>
-              </View>
-
-              <View style={styles.statCard}>
-                <Text variant="h1" style={styles.statIcon}>📦</Text>
-                <Text style={styles.statValue}>
-                  {adminData ? adminData.totalPacketsCount : 0}
-                </Text>
-                <Text style={styles.statLabel}>Всього колод</Text>
-              </View>
-
-              <View style={styles.statCard}>
-                <Text variant="h1" style={styles.statIcon}>🎓</Text>
-                <Text style={styles.statValue}>
-                  {adminData ? adminData.totalLessonsCount : 0}
-                </Text>
-                <Text style={styles.statLabel}>Всього уроків</Text>
-              </View>
-            </View>
-
-            <Text style={styles.sectionTitle}>Панель адміністратора NovaFlow</Text>
-            <View style={styles.actionCard}>
-              <View style={styles.actionCardRow}>
-                <View style={styles.actionCardInfo}>
-                  <Text variant="h3">Синхронізація з веб-платформою</Text>
-                  <Text variant="caption" color="secondary">
-                    Усі бази даних підключені та працюють у режимі реального часу
-                  </Text>
-                </View>
-              </View>
-            </View>
-          </>
-        )}
+          </View>
+        </View>
       </View>
     </Screen>
   );

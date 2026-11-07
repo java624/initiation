@@ -229,5 +229,32 @@
     "notFound": "Deck not found",
     "statCards": "Cards",
     "statDue": "Due"
+  },
+  "teacher": {
+    "greeting": "Welcome, {{name}}",
+    "subtitle": "Manage schedule, student balance, and homework.",
+    "badge": "TEACHER HUB",
+    "nextLesson": "Next lesson",
+    "noNextLessonTitle": "No upcoming lessons",
+    "noNextLessonDesc": "Time to relax!",
+    "openLesson": "Open lesson",
+    "activeStudents": "Active students",
+    "weekLessons": "Lessons this week",
+    "pendingHomework": "Homework to check",
+    "createdDecks": "Created decks",
+    "scheduleTitle": "Teacher's General Schedule",
+    "scheduleSubtitle": "All your students' scheduled lessons appear here.",
+    "today": "today",
+    "viewWeek": "week",
+    "viewDay": "day",
+    "noLessonsDayTitle": "No lessons on this day",
+    "noLessonsDayDesc": "Time to rest! ☕",
+    "studentsTitle": "My Students",
+    "studentsSubtitle": "List of students in your courses",
+    "studentLessonsBalance": "{{count}} lessons left",
+    "noStudentsTitle": "No students yet",
+    "noStudentsDesc": "Assigned students will appear here.",
+    "webDashboard": "Web Dashboard",
+    "openWeb": "Open on web"
   }
 }

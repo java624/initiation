@@ -229,5 +229,32 @@
     "notFound": "Колоду не знайдено",
     "statCards": "Карток",
     "statDue": "До повторення"
+  },
+  "teacher": {
+    "greeting": "Вітаємо, {{name}}",
+    "subtitle": "Керування розкладом, балансом учнів та домашніми завданнями.",
+    "badge": "TEACHER HUB",
+    "nextLesson": "Наступний урок",
+    "noNextLessonTitle": "Немає майбутніх уроків",
+    "noNextLessonDesc": "Відпочивайте!",
+    "openLesson": "Перейти до уроку",
+    "activeStudents": "Активні учні",
+    "weekLessons": "Занять цього тижня",
+    "pendingHomework": "ДЗ на перевірку",
+    "createdDecks": "Створених колод",
+    "scheduleTitle": "Загальний розклад викладача",
+    "scheduleSubtitle": "Тут відображаються заняття усіх ваших учнів.",
+    "today": "today",
+    "viewWeek": "тиждень",
+    "viewDay": "день",
+    "noLessonsDayTitle": "Немає уроків на цей день",
+    "noLessonsDayDesc": "Відпочивайте! ☕",
+    "studentsTitle": "Мої Учні",
+    "studentsSubtitle": "Список учнів на ваших курсах",
+    "studentLessonsBalance": "{{count}} занять",
+    "noStudentsTitle": "Учнів ще немає",
+    "noStudentsDesc": "Тут з'являться ваші закріплені учні.",
+    "webDashboard": "Вебкабінет",
+    "openWeb": "Відкрити на сайті"
   }
 }
