@@ -121,7 +121,9 @@
     "pomodoroDesc": "Focus sessions with a timer and notifications",
     "startTimer": "Start",
     "themeLight": "Light theme",
-    "themeDark": "Dark theme"
+    "themeDark": "Dark theme",
+    "dailyGoalTitle": "Daily goal",
+    "dailyGoalValue": "{{done}} / {{goal}} min"
   },
   "tabs": {
     "home": "Home",
@@ -256,6 +258,41 @@
     "noStudentsDesc": "Assigned students will appear here.",
     "webDashboard": "Web Dashboard",
     "openWeb": "Open on web"
+  },
+  "timer": {
+    "focus": "Focus",
+    "shortBreak": "Short Break",
+    "longBreak": "Long Break",
+    "start": "Start",
+    "pause": "Pause",
+    "reset": "Reset",
+    "completedTitle": "Session complete! 🎉",
+    "completedBody": "Time for a break or keep going."
+  },
+  "statsView": {
+    "sessions": "Sessions",
+    "focusTime": "Focus time",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "words": "Words learned"
+  },
+  "dictionary": {
+    "title": "Dictionary",
+    "subtitle": "Find a word and add it to a deck",
+    "wordPlaceholder": "Enter a word to search...",
+    "translationPlaceholder": "Translation",
+    "addWord": "Add to deck",
+    "searchLabel": "Word search",
+    "emptyTitle": "Enter a word to search",
+    "emptySubtitle": "Find meanings, pronunciation and examples",
+    "resultPhonetic": "Pronunciation",
+    "resultDefinitions": "Definitions",
+    "resultExamples": "Examples",
+    "addSuccess": "Word added to deck!",
+    "addError": "Could not add word",
+    "lookupError": "Word not found. Check the spelling.",
+    "selectDeck": "Select a deck",
+    "noDeckSelected": "No deck selected"
   },
   "profile": {
     "welcomeBack": "Welcome back, {{name}} 👋",

@@ -121,7 +121,9 @@
     "pomodoroDesc": "Сесії фокусу з таймером та сповіщеннями",
     "startTimer": "Запустити",
     "themeLight": "Світла тема",
-    "themeDark": "Темна тема"
+    "themeDark": "Темна тема",
+    "dailyGoalTitle": "Денна ціль",
+    "dailyGoalValue": "{{done}} / {{goal}} хв"
   },
   "tabs": {
     "home": "Головна",
@@ -256,6 +258,41 @@
     "noStudentsDesc": "Тут з'являться ваші закріплені учні.",
     "webDashboard": "Вебкабінет",
     "openWeb": "Відкрити на сайті"
+  },
+  "timer": {
+    "focus": "Фокус",
+    "shortBreak": "Коротка перерва",
+    "longBreak": "Довга перерва",
+    "start": "Старт",
+    "pause": "Пауза",
+    "reset": "Скинути",
+    "completedTitle": "Сесія завершена! 🎉",
+    "completedBody": "Час зробити перерву або продовжити роботу."
+  },
+  "statsView": {
+    "sessions": "Сесій",
+    "focusTime": "Фокус-час",
+    "minutes_one": "{{count}} хв",
+    "minutes_other": "{{count}} хв",
+    "words": "Слів вивчено"
+  },
+  "dictionary": {
+    "title": "Словник",
+    "subtitle": "Знайди слово та додай до колоди",
+    "wordPlaceholder": "Введіть слово для пошуку...",
+    "translationPlaceholder": "Переклад",
+    "addWord": "Додати до колоди",
+    "searchLabel": "Пошук слова",
+    "emptyTitle": "Введіть слово для пошуку",
+    "emptySubtitle": "Знаходьте значення, вимову та приклади",
+    "resultPhonetic": "Вимова",
+    "resultDefinitions": "Визначення",
+    "resultExamples": "Приклади",
+    "addSuccess": "Слово додано до колоди!",
+    "addError": "Не вдалося додати слово",
+    "lookupError": "Не вдалося знайти слово. Перевірте правопис.",
+    "selectDeck": "Оберіть колоду",
+    "noDeckSelected": "Колода не обрана"
   },
   "profile": {
     "welcomeBack": "Welcome back, {{name}} 👋",
