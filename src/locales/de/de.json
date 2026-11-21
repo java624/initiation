@@ -121,5 +121,23 @@
       "cancelled": "Abgesagt",
       "canceled": "Abgesagt"
     }
+  },
+  "study": {
+    "session": {
+      "progress": "{{current}} / {{total}}",
+      "empty": {
+        "title": "Das war alles für heute",
+        "description": "Es gibt keine Karten zum Wiederholen. Komm später wieder."
+      },
+      "error": {
+        "title": "Karten konnten nicht geladen werden",
+        "message": "Überprüfe deine Internetverbindung und versuche es erneut."
+      }
+    },
+    "result": {
+      "title": "Sitzung abgeschlossen",
+      "reviewed": "Wiederholte Karten: {{total}}",
+      "done": "Fertig"
+    }
   }
 }

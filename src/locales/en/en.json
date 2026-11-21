@@ -121,5 +121,37 @@
       "cancelled": "Cancelled",
       "canceled": "Cancelled"
     }
+  },
+  "card": {
+    "question": "Question",
+    "answer": "Answer",
+    "tapToFlip": "Tap, to check",
+    "flipA11y": "Flip a card",
+    "flipHint": "Show answer and variants of ratings",
+    "revealedA11y": "Question: {{question}}. Answer: {{answer}}"
+  },
+  "rating": {
+    "again": { "label": "Didn't remember", "a11y": "Rate: again" },
+    "hard": { "label": "Hard", "a11y": "Rate: hard" },
+    "good": { "label": "Good", "a11y": "Rate: good" },
+    "easy": { "label": "Easy", "a11y": "Rate: easy" }
+  },
+  "study": {
+    "session": {
+      "progress": "{{current}} / {{total}}",
+      "empty": {
+        "title": "That's all for today",
+        "description": "No cards to review. Come back later."
+      },
+      "error": {
+        "title": "Failed to load cards",
+        "message": "Check your connection and try again."
+      }
+    },
+    "result": {
+      "title": "Session completed",
+      "reviewed": "Cards reviewed: {{total}}",
+      "done": "Done"
+    }
   }
 }

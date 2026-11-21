@@ -20,6 +20,8 @@ export const QUERY_KEYS = {
   STUDY_SESSION: ['study-session'] as const,
   USER_STATS: ['user-stats'] as const,
   USER_PROFILE: ['user-profile'] as const,
+
+  studyCards: (deckId: string) => [...QUERY_KEYS.CARDS, 'study', deckId] as const,
 } as const;
 
 export const STORAGE_KEYS = {

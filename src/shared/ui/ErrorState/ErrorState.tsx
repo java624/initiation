@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { makeStyles } from '@/theme/makeStyles';
 import { Text } from '../Text';
@@ -49,7 +48,9 @@ export const ErrorState = ({
   return (
     <View style={styles.container}>
       <View style={styles.iconCircle}>
-        <Text variant="h2" color="danger">✕</Text>
+        <Text variant="h2" color="danger">
+          ✕
+        </Text>
       </View>
       <Text variant="h3" color="danger" style={styles.title}>
         {title}
@@ -59,13 +60,7 @@ export const ErrorState = ({
           {message}
         </Text>
       )}
-      {onRetry && (
-        <Button
-          label={retryLabel}
-          onPress={onRetry}
-          variant="secondary"
-        />
-      )}
+      {onRetry && <Button label={retryLabel} onPress={onRetry} variant="secondary" />}
     </View>
   );
 };

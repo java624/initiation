@@ -22,3 +22,27 @@ export const RATING_QUALITY: Record<Rating, number> = {
   good: 4,
   easy: 5,
 };
+
+export const FLIP = {
+  DURATION_MS: 350,
+  PERSPECTIVE: 1000,
+  HALF_TURN_DEG: 180,
+  FULL_TURN_DEG: 360,
+} as const;
+
+export const RATING_ORDER: readonly Rating[] = ['again', 'hard', 'good', 'easy'];
+
+export const RATING_I18N_KEYS = {
+  again: { label: 'study.rating.again.label', a11y: 'study.rating.again.a11y' },
+  hard: { label: 'study.rating.hard.label', a11y: 'study.rating.hard.a11y' },
+  good: { label: 'study.rating.good.label', a11y: 'study.rating.good.a11y' },
+  easy: { label: 'study.rating.easy.label', a11y: 'study.rating.easy.a11y' },
+} as const satisfies Record<Rating, { label: string; a11y: string }>;
+
+// Оцінка -> значення колонки card_reviews.rating (1..4)
+export const RATING_TO_DB: Record<Rating, 1 | 2 | 3 | 4> = {
+  again: 1,
+  hard: 2,
+  good: 3,
+  easy: 4,
+};

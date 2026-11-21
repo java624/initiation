@@ -1,90 +1,112 @@
-import { submitCardRating } from './studySession';
-import type { StudyCard, StudySession } from '../types';
+import { DAY_MS } from '../constants';
 import { createInitialSm2State } from '../lib/sm2';
-import { describe, it, expect } from 'vitest';
+import type { StudySession } from '../types';
+import { createStudySession, submitCardRating } from './studySession';
 
-const testSession: StudySession = {
+const NOW = new Date('2026-11-01T10:00:00.000Z');
+
+// Фабрика замість спільного об'єкта: кожен тест отримує свіжу сесію
+const makeSession = (overrides: Partial<StudySession> = {}): StudySession => ({
   id: 'test-session',
   currentIndex: 0,
   results: [],
   cards: [
-    {
-      id: 'card-1',
-      question: 'Hello',
-      answer: 'Привіт',
-      sm2: createInitialSm2State(),
-    },
-    {
-      id: 'card-2',
-      question: 'Hello',
-      answer: 'Привіт',
-      sm2: createInitialSm2State(),
-    },
+    { id: 'card-1', question: 'Hello', answer: 'Привіт', sm2: createInitialSm2State(NOW) },
+    { id: 'card-2', question: 'Bye', answer: 'Бувай', sm2: createInitialSm2State(NOW) },
   ],
-  startedAt: new Date(),
+  startedAt: NOW,
   completedAt: null,
   isCompleted: false,
-};
+  ...overrides,
+});
+
+describe('createStudySession', () => {
+  it('створює порожню незавершену сесію з переданим id', () => {
+    const cards = makeSession().cards;
+    const result = createStudySession(cards, 'abc', NOW);
+
+    expect(result).toEqual({
+      id: 'abc',
+      currentIndex: 0,
+      results: [],
+      cards,
+      startedAt: NOW,
+      completedAt: null,
+      isCompleted: false,
+    });
+  });
+});
 
 describe('submitCardRating', () => {
-  it('додає оцінку та переходить до наступної картки...', () => {
-    const result = submitCardRating(testSession, 'good');
-    const oldSession = structuredClone(testSession);
+  it('додає оцінку та переходить до наступної картки, не мутуючи вхідну сесію', () => {
+    const session = makeSession();
+    const snapshot = structuredClone(session);
 
-    expect(result.results.length).toBe(1);
-    expect(result.results[0].rating).toBe('good');
+    const result = submitCardRating(session, 'good', NOW);
+
+    expect(result.results).toEqual([{ cardId: 'card-1', rating: 'good' }]);
     expect(result.currentIndex).toBe(1);
-    expect(testSession).toEqual(oldSession);
+    expect(result.isCompleted).toBe(false);
+    expect(result.completedAt).toBeNull();
+    expect(session).toEqual(snapshot);
   });
-  it('завершує сесію після оцінювання  останньої картки...', () => {
-    const lastCardSession = { ...testSession, currentIndex: 1 };
-    const result = submitCardRating(lastCardSession, 'good');
+
+  it('завершує сесію після оцінювання останньої картки', () => {
+    const session = makeSession({ currentIndex: 1 });
+
+    const result = submitCardRating(session, 'good', NOW);
 
     expect(result.isCompleted).toBe(true);
-    expect(result.currentIndex).toBe(0);
-    expect(result.completedAt).toEqual(expect.any(Date));
-  });
-  it('Не повторюємо перевірку завершеній сесії...', () => {
-    const completedSession = {
-      ...testSession,
-      isCompleted: true,
-    };
-    const result = submitCardRating(completedSession, 'good');
-    expect(result).toEqual(completedSession);
-  });
-  it('повертає сесію, якщо картки за поточним індексом не існує...', () => {
-    const invalidSession = { ...testSession, currentIndex: 2 };
-    const result = submitCardRating(invalidSession, 'good');
-
-    expect(result).toEqual(invalidSession);
     expect(result.currentIndex).toBe(2);
+    expect(result.completedAt).toEqual(NOW);
   });
-  it('Перевіряємо чи оновлюється SM-2 стан картки...', () => {
-    const result = submitCardRating(testSession, 'good');
 
-    expect(result.cards[0].sm2.repetitions).toBe(1);
-    expect(result.cards[0].sm2.intervalDays).toBe(1);
-    expect(result.cards[0].sm2.easeFactor).toBe(2.5);
+  it('завершує сесію з однієї картки одразу', () => {
+    const session = makeSession({ cards: [makeSession().cards[0]] });
+
+    const result = submitCardRating(session, 'easy', NOW);
+
+    expect(result.isCompleted).toBe(true);
+    expect(result.results).toHaveLength(1);
   });
-  it('Перевірка, у випадку оцінки "again".', () => {
-    const result = submitCardRating(testSession, 'again');
 
-    expect(result.cards[0].sm2.repetitions).toBe(0);
-    expect(result.cards[0].sm2.intervalDays).toBe(1);
-    expect(result.cards[0].sm2.easeFactor).toBe(2.5);
+  it('не оцінює повторно завершену сесію', () => {
+    const completed = makeSession({ isCompleted: true });
+
+    const result = submitCardRating(completed, 'good', NOW);
+
+    expect(result).toBe(completed);
   });
-  it('Перевірка, у випадку оцінки "hard".', () => {
-    const result = submitCardRating(testSession, 'hard');
 
-    expect(result.cards[0].sm2.repetitions).toBe(1);
-    expect(result.cards[0].sm2.intervalDays).toBe(1);
-    expect(result.cards[0].sm2.easeFactor).toBe(2.4);
+  it('повертає сесію без змін, якщо картки за поточним індексом не існує', () => {
+    const invalid = makeSession({ currentIndex: 5 });
+
+    const result = submitCardRating(invalid, 'good', NOW);
+
+    expect(result).toBe(invalid);
   });
-  it('Перевірка, у випадку оцінки "easy".', () => {
-    const result = submitCardRating(testSession, 'easy');
 
-    expect(result.cards[0].sm2.repetitions).toBe(1);
-    expect(result.cards[0].sm2.intervalDays).toBe(1);
-    expect(result.cards[0].sm2.easeFactor).toBe(2.6);
+  it('оновлює лише поточну картку, інші лишаються без змін', () => {
+    const session = makeSession();
+
+    const result = submitCardRating(session, 'good', NOW);
+
+    expect(result.cards[1]).toEqual(session.cards[1]);
+  });
+
+  it.each([
+    // rating, repetitions, intervalDays, easeFactor
+    ['again', 0, 1, 2.5],
+    ['hard', 1, 1, 2.36],
+    ['good', 1, 1, 2.5],
+    ['easy', 1, 1, 2.6],
+  ] as const)('оцінка "%s" оновлює SM-2 стан картки', (rating, repetitions, intervalDays, ease) => {
+    const result = submitCardRating(makeSession(), rating, NOW);
+    const sm2 = result.cards[0].sm2;
+
+    expect(sm2.repetitions).toBe(repetitions);
+    expect(sm2.intervalDays).toBe(intervalDays);
+    expect(sm2.easeFactor).toBe(ease);
+    expect(sm2.dueAt.getTime()).toBe(NOW.getTime() + DAY_MS);
   });
 });

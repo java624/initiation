@@ -1,14 +1,14 @@
 import { DAY_MS, RATING_QUALITY, SM2 } from '../constants';
-import { Rating, Sm2Result, Sm2State } from '../types';
+import type { Rating, Sm2Result, Sm2State } from '../types';
 
 const roundEaseFactor = (value: number): number =>
   Math.round(value * SM2.EF_PRECISION) / SM2.EF_PRECISION;
 
-export const createInitialSm2State = (): Sm2Result => ({
+export const createInitialSm2State = (now: Date = new Date()): Sm2Result => ({
   repetitions: 0,
   intervalDays: 0,
   easeFactor: SM2.INITIAL_EASE_FACTOR,
-  dueAt: new Date(),
+  dueAt: now,
 });
 
 /**
