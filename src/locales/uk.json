@@ -288,6 +288,7 @@
   "statsView": {
     "sessions": "Сесій",
     "focusTime": "Фокус-час",
+    "minutes": "{{count}} хв",
     "minutes_one": "{{count}} хв",
     "minutes_other": "{{count}} хв",
     "words": "Слів вивчено"
@@ -299,16 +300,26 @@
     "translationPlaceholder": "Переклад",
     "addWord": "Додати до колоди",
     "searchLabel": "Пошук слова",
+    "searchPlaceholder": "Введіть слово англійською...",
+    "searchBtn": "Знайти",
+    "recentTitle": "Нещодавні",
     "emptyTitle": "Введіть слово для пошуку",
+    "emptyDesc": "Знаходьте значення, вимову та приклади",
     "emptySubtitle": "Знаходьте значення, вимову та приклади",
+    "back": "Назад",
     "resultPhonetic": "Вимова",
     "resultDefinitions": "Визначення",
     "resultExamples": "Приклади",
     "addSuccess": "Слово додано до колоди!",
+    "addedSuccess": "Додано до колоди",
     "addError": "Не вдалося додати слово",
     "lookupError": "Не вдалося знайти слово. Перевірте правопис.",
     "selectDeck": "Оберіть колоду",
-    "noDeckSelected": "Колода не обрана"
+    "noDeckSelected": "Колода не обрана",
+    "noDecks": "Немає колод. Спочатку створіть колоду.",
+    "addToDeck": "Додати до колоди",
+    "synonyms": "Синоніми",
+    "removeWord": "Видалити {{word}}"
   },
   "profile": {
     "welcomeBack": "Welcome back, {{name}} 👋",

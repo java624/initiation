@@ -288,6 +288,7 @@
   "statsView": {
     "sessions": "Sessions",
     "focusTime": "Focus time",
+    "minutes": "{{count}} min",
     "minutes_one": "{{count}} min",
     "minutes_other": "{{count}} min",
     "words": "Words learned"
@@ -299,16 +300,26 @@
     "translationPlaceholder": "Translation",
     "addWord": "Add to deck",
     "searchLabel": "Word search",
+    "searchPlaceholder": "Enter a word in English...",
+    "searchBtn": "Search",
+    "recentTitle": "Recent",
     "emptyTitle": "Enter a word to search",
+    "emptyDesc": "Find meanings, pronunciation and examples",
     "emptySubtitle": "Find meanings, pronunciation and examples",
+    "back": "Back",
     "resultPhonetic": "Pronunciation",
     "resultDefinitions": "Definitions",
     "resultExamples": "Examples",
     "addSuccess": "Word added to deck!",
+    "addedSuccess": "Added to deck",
     "addError": "Could not add word",
     "lookupError": "Word not found. Check the spelling.",
     "selectDeck": "Select a deck",
-    "noDeckSelected": "No deck selected"
+    "noDeckSelected": "No deck selected",
+    "noDecks": "No decks. Create a deck first.",
+    "addToDeck": "Add to deck",
+    "synonyms": "Synonyms",
+    "removeWord": "Remove {{word}}"
   },
   "profile": {
     "welcomeBack": "Welcome back, {{name}} 👋",
