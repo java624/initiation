@@ -37,6 +37,21 @@ export const useStyles = makeStyles(({ colors, spacing, radius, typography, shad
     ...typography.body,
     color: colors.textSecondary,
   },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  dictionaryButton: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.full,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   createButton: {
     flexDirection: 'row',
     alignItems: 'center',

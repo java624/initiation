@@ -23,6 +23,7 @@ export const useStyles = makeStyles(({ colors, spacing, radius, typography, shad
   brandText: {
     ...typography.small,
     color: colors.accent,
+
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },

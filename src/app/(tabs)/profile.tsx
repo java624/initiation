@@ -1,8 +1,11 @@
-import { ComingSoon } from '@/shared/ui/ComingSoon';
-import { User } from 'lucide-react-native';
-import { useTranslation } from 'react-i18next';
+import React from 'react';
+import { router } from 'expo-router';
+import { StudentProfileView } from '@/features/profile';
 
 export default function ProfileTab() {
-    const { t } = useTranslation();
-    return <ComingSoon title={t('tabs.profile')} icon={User} />;
+  const handleSignOut = () => {
+    router.replace('/login');
+  };
+
+  return <StudentProfileView onSignOut={handleSignOut} />;
 }

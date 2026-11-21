@@ -1,0 +1,95 @@
+import { makeStyles } from '@/theme/makeStyles';
+import { fontFamilies } from '@/theme/tokens/typography';
+
+export const useStyles = makeStyles(({ colors, spacing, radius, typography, shadows }) => ({
+  container: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.xl,
+    padding: spacing.md + 2,
+    borderWidth: 1,
+    borderColor: colors.border,
+    ...shadows.sm,
+    gap: spacing.sm + 2,
+    marginBottom: spacing.xxl,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginBottom: spacing.xs,
+  },
+  iconBox: {
+    width: 32,
+    height: 32,
+    borderRadius: radius.sm,
+    backgroundColor: colors.accentSubtle,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: {
+    ...typography.body,
+    fontSize: 16,
+    fontFamily: fontFamilies.bold,
+    color: colors.textPrimary,
+  },
+  listGroup: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    overflow: 'hidden',
+  },
+  rowItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: spacing.sm + 2,
+    paddingHorizontal: spacing.md,
+  },
+  rowLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm + 2,
+    flex: 1,
+  },
+  rowLabel: {
+    ...typography.body,
+    fontSize: 14,
+    fontFamily: fontFamilies.semibold,
+    color: colors.textPrimary,
+  },
+  rowPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.accentSubtle,
+    borderRadius: radius.full,
+    paddingVertical: 4,
+    paddingHorizontal: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.accentBorder,
+  },
+  rowPillText: {
+    ...typography.caption,
+    fontSize: 12,
+    fontFamily: fontFamilies.bold,
+    color: colors.accent,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: colors.border,
+    marginLeft: spacing.md,
+  },
+  logoutRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: spacing.sm + 2,
+    paddingHorizontal: spacing.md,
+  },
+  logoutText: {
+    ...typography.body,
+    fontSize: 14,
+    fontFamily: fontFamilies.bold,
+    color: colors.danger,
+  },
+}));

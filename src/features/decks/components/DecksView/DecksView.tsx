@@ -4,7 +4,8 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { FlashList } from '@shopify/flash-list';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
-import { Layers, Plus, Search } from 'lucide-react-native';
+import { router } from 'expo-router';
+import { BookOpen, Layers, Plus, Search } from 'lucide-react-native';
 import { FloatingInput } from '@/shared/ui/FloatingInput';
 import { Screen } from '@/shared/ui/Screen';
 import { SegmentedControl } from '@/shared/ui/SegmentedControl';
@@ -72,15 +73,25 @@ export const DecksView = () => {
             <Text style={styles.title}>{t('deck.title')}</Text>
             <Text style={styles.subtitle}>{t('deck.subtitle')}</Text>
           </View>
-          <Pressable
-            style={styles.createButton}
-            onPress={view.handleCreate}
-            accessibilityRole="button"
-            accessibilityLabel={t('deck.create')}
-          >
-            <Plus size={18} color={colors.onAccent} />
-            <Text style={styles.createText}>{t('deck.create')}</Text>
-          </Pressable>
+          <View style={styles.headerActions}>
+            <Pressable
+              style={styles.dictionaryButton}
+              onPress={() => router.push('/dictionary' as any)}
+              accessibilityRole="button"
+              accessibilityLabel={t('dictionary.title')}
+            >
+              <BookOpen size={18} color={colors.accent} />
+            </Pressable>
+            <Pressable
+              style={styles.createButton}
+              onPress={view.handleCreate}
+              accessibilityRole="button"
+              accessibilityLabel={t('deck.create')}
+            >
+              <Plus size={18} color={colors.onAccent} />
+              <Text style={styles.createText}>{t('deck.create')}</Text>
+            </Pressable>
+          </View>
         </View>
 
         <View style={styles.controls}>
