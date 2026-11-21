@@ -14,5 +14,9 @@ export const useDeckDetails = (deckId: string) => {
     router.push({ pathname: ROUTES.DECK_FORM, params: { id: deckId } });
   };
 
-  return { deck, isLoading, handleBack, handleEdit };
+  const handleStudy = () => {
+    router.push({ pathname: ROUTES.STUDY_SESSION as any, params: { deckId } });
+  };
+
+  return { deck, isLoading, handleBack, handleEdit, handleStudy };
 };

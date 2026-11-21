@@ -3,6 +3,7 @@ export const ROUTES = {
   DECK_FORM: '/deck-form',
   DECK_DETAILS: '/deck/[id]',
   CARD_FORM: '/card-form',
+  STUDY_SESSION: '/study-session',
   AUTH: {
     SIGN_IN: '/(auth)/sign-in',
     SIGN_UP: '/(auth)/sign-up',

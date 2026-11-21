@@ -16,7 +16,7 @@ export const DeckDetails = ({ deckId }: DeckDetailsProps) => {
   const styles = useStyles();
   const { colors } = useTheme();
   const { t } = useTranslation();
-  const { deck, isLoading, handleBack, handleEdit } = useDeckDetails(deckId);
+  const { deck, isLoading, handleBack, handleEdit, handleStudy } = useDeckDetails(deckId);
 
   if (isLoading) {
     return (
@@ -83,12 +83,11 @@ export const DeckDetails = ({ deckId }: DeckDetailsProps) => {
       </View>
       <Pressable
         style={styles.studyButton}
-        disabled
+        onPress={handleStudy}
         accessibilityRole="button"
-        accessibilityLabel={t('deckDetails.studySoon')}
+        accessibilityLabel={t('deckDetails.study')}
       >
         <Text style={styles.studyText}>{t('deckDetails.study')}</Text>
-        <Text style={styles.studyHint}>{t('deckDetails.studySoon')}</Text>
       </Pressable>
     </View>
   );

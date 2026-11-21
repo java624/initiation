@@ -269,6 +269,22 @@
     "completedTitle": "Session complete! 🎉",
     "completedBody": "Time for a break or keep going."
   },
+  "study": {
+    "question": "Question",
+    "answer": "Answer",
+    "tapToFlip": "Tap to flip",
+    "tapToFlipBack": "Tap to flip back",
+    "again": "Again",
+    "hard": "Hard",
+    "good": "Good",
+    "easy": "Easy",
+    "emptyTitle": "No cards to review",
+    "emptyDesc": "Add cards to the deck to start studying.",
+    "resultTitle": "Session complete! 🎉",
+    "resultSubtitle": "You reviewed {{count}} cards",
+    "studyAgain": "Study again",
+    "backToDeck": "Back to deck"
+  },
   "statsView": {
     "sessions": "Sessions",
     "focusTime": "Focus time",

@@ -50,6 +50,7 @@ function RootContent() {
           <Stack.Screen name="deck/[id]" />
           <Stack.Screen name="deck-form" options={{ presentation: 'modal' }} />
           <Stack.Screen name="card-form" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="study-session" />
         </Stack.Protected>
         <Stack.Protected guard={!isAuthenticated}>
           <Stack.Screen name="login" />
