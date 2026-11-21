@@ -6,3 +6,5 @@ export * from './components/WordLookupEmpty';
 export * from './hooks/useWordLookup';
 export * from './services/dictionary.api';
 export * from './types';
+export { DictionaryView } from './DictionaryView';
+export { useDictionaryStore } from './useDictionaryStore';

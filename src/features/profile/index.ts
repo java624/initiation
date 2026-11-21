@@ -7,3 +7,5 @@ export * from './hooks/useStudentProfile';
 export * from './services/profile.api';
 export * from './schemas/profile.schema';
 export * from './types';
+export * from './useProfileStore';
+export { ProfileView } from './ProfileView';

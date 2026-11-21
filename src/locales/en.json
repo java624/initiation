@@ -289,23 +289,5 @@
     "themeLight": "Light",
     "language": "Language",
     "logout": "Log out"
-  },
-  "dictionary": {
-    "title": "Dictionary",
-    "subtitle": "Instant word lookup and 1-tap card creation for decks",
-    "searchPlaceholder": "Enter an English word (e.g. Focus)...",
-    "searchBtn": "Search",
-    "recentTitle": "Quick suggestions",
-    "emptyTitle": "NovaFlow Smart Dictionary",
-    "emptyDesc": "Type any English word to get phonetics, meanings, examples, and add it to your decks in 1 tap.",
-    "phonetic": "Phonetics",
-    "definitions": "Definitions",
-    "example": "Example",
-    "synonyms": "Synonyms",
-    "addToDeck": "Add to Deck",
-    "addedSuccess": "Added to deck!",
-    "selectDeck": "Select deck to add:",
-    "noDecks": "First create a deck in Decks tab",
-    "back": "Back"
   }
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Linking, Pressable, ScrollView, View } from 'react-native';
 import { Image } from 'expo-image';
+import { DailyGoalCard, useDailyGoal } from '@/features/focus';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
@@ -19,12 +20,14 @@ import {
   Timer,
 } from 'lucide-react-native';
 import { Button } from '@/shared/ui/Button';
+import { useRouter } from 'expo-router';
 import { Screen } from '@/shared/ui/Screen';
 import { Text } from '@/shared/ui/Text';
 import { useTheme, useThemeController } from '@/theme';
 import { useAuth } from '@/features/auth';
 import { useDashboardData } from '../../hooks/useDashboardData';
 import { useStyles } from './StudentHome.styles';
+import { useNow } from '@/shared/hooks/useNow';
 
 const WEBSITE_DASHBOARD_URL = 'https://novaflow-school.com/dashboard';
 
@@ -46,6 +49,8 @@ interface StudentHomeProps {
 }
 
 export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
+  const { focusedMinutes, goalMinutes } = useDailyGoal();
+  const now = useNow();
   const styles = useStyles();
   const { colors } = useTheme();
   const { t, i18n } = useTranslation();
@@ -56,8 +61,7 @@ export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
   const locale = i18n.language?.startsWith('en') ? 'en-GB' : 'uk-UA';
 
   const fullName = user?.name || user?.fullName || '';
-  const firstName =
-    user?.firstName || fullName.split(' ')[0] || user?.email?.split('@')[0] || '';
+  const firstName = user?.firstName || fullName.split(' ')[0] || user?.email?.split('@')[0] || '';
 
   // "english:English for Communication" -> "English for Communication"
   const rawCourse = user?.learningLanguage ?? '';
@@ -72,7 +76,7 @@ export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
   const packets = studentData?.assignedPackets ?? [];
 
   const getCountdown = (iso: string): string => {
-    const diffMin = Math.floor((new Date(iso).getTime() - Date.now()) / 60000);
+    const diffMin = Math.floor((new Date(iso).getTime() - now) / 60000);
     if (diffMin <= 0) return t('student.lessonNow');
     if (diffMin < 60) return t('student.inMinutes', { minutes: diffMin });
     if (diffMin < 1440) {
@@ -87,11 +91,16 @@ export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
   const handleOpenLesson = () => {
     Linking.openURL(WEBSITE_DASHBOARD_URL);
   };
-
+  const router = useRouter();
+  const handleStartTimer = () => {
+    router.push('/focus');
+  };
   const handleToggleTheme = () => {
     setMode(isDark ? 'light' : 'dark');
   };
-
+  const handleReview = () => {
+    router.push('/dictionary' as any);
+  };
   const handleSignOut = async () => {
     await signOut();
     onSignOut?.();
@@ -144,7 +153,10 @@ export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
             ) : null}
           </Animated.View>
         )}
-
+        {/* Прогрес денної цілі */}
+        <Animated.View entering={enter(4)}>
+          <DailyGoalCard focusedMinutes={focusedMinutes} goalMinutes={goalMinutes} />
+        </Animated.View>
         {/* Наступний урок */}
         {nextLesson ? (
           <Animated.View entering={enter(2)} style={styles.heroWrapper}>
@@ -222,12 +234,7 @@ export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
               </Text>
             </View>
           </View>
-          <Button
-            variant="primary"
-            size="md"
-            label={t('student.review')}
-            onPress={() => undefined}
-          />
+          <Button variant="primary" size="md" label={t('student.review')} onPress={handleReview} />
         </Animated.View>
 
         {/* Колоди слів */}
@@ -284,7 +291,7 @@ export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
             variant="secondary"
             size="sm"
             label={t('student.startTimer')}
-            onPress={() => undefined}
+            onPress={handleStartTimer}
           />
         </Animated.View>
 
@@ -304,11 +311,7 @@ export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
               {isDark ? t('student.themeLight') : t('student.themeDark')}
             </Text>
           </Pressable>
-          <Pressable
-            style={styles.footerButton}
-            onPress={handleSignOut}
-            accessibilityRole="button"
-          >
+          <Pressable style={styles.footerButton} onPress={handleSignOut} accessibilityRole="button">
             <LogOut size={18} color={colors.textSecondary} />
             <Text style={styles.footerText}>{t('auth.logout')}</Text>
           </Pressable>
