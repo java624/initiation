@@ -1,6 +1,7 @@
 import React from 'react';
 import { Linking, Pressable, ScrollView, View } from 'react-native';
 import { Image } from 'expo-image';
+import { DailyGoalCard, useDailyGoal } from '@/features/focus';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
@@ -19,6 +20,7 @@ import {
   Timer,
 } from 'lucide-react-native';
 import { Button } from '@/shared/ui/Button';
+import { useRouter } from 'expo-router';
 import { Screen } from '@/shared/ui/Screen';
 import { Text } from '@/shared/ui/Text';
 import { useTheme, useThemeController } from '@/theme';
@@ -47,6 +49,7 @@ interface StudentHomeProps {
 }
 
 export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
+  const { focusedMinutes, goalMinutes } = useDailyGoal();
   const now = useNow();
   const styles = useStyles();
   const { colors } = useTheme();
@@ -88,11 +91,16 @@ export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
   const handleOpenLesson = () => {
     Linking.openURL(WEBSITE_DASHBOARD_URL);
   };
-
+  const router = useRouter();
+  const handleStartTimer = () => {
+    router.push('/focus');
+  };
   const handleToggleTheme = () => {
     setMode(isDark ? 'light' : 'dark');
   };
-
+  const handleReview = () => {
+    router.push('/vocabulary');
+  };
   const handleSignOut = async () => {
     await signOut();
     onSignOut?.();
@@ -145,7 +153,10 @@ export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
             ) : null}
           </Animated.View>
         )}
-
+        {/* Прогрес денної цілі */}
+        <Animated.View entering={enter(4)}>
+          <DailyGoalCard focusedMinutes={focusedMinutes} goalMinutes={goalMinutes} />
+        </Animated.View>
         {/* Наступний урок */}
         {nextLesson ? (
           <Animated.View entering={enter(2)} style={styles.heroWrapper}>
@@ -223,12 +234,7 @@ export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
               </Text>
             </View>
           </View>
-          <Button
-            variant="primary"
-            size="md"
-            label={t('student.review')}
-            onPress={() => undefined}
-          />
+          <Button variant="primary" size="md" label={t('student.review')} onPress={handleReview} />
         </Animated.View>
 
         {/* Колоди слів */}
@@ -285,7 +291,7 @@ export const StudentHome = ({ onSignOut }: StudentHomeProps) => {
             variant="secondary"
             size="sm"
             label={t('student.startTimer')}
-            onPress={() => undefined}
+            onPress={handleStartTimer}
           />
         </Animated.View>
 
