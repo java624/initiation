@@ -1,15 +1,21 @@
-import { supabase } from '../../../shared/lib/supabase';
+import { supabase } from '@/shared/lib/supabase';
 
-export async function saveFocusSession(durationMinutes: number, mode: string) {
+const MS_IN_MINUTE = 60_000;
+
+/** Зберігає завершену сесію фокусу в таблицю focus_sessions. */
+export async function saveFocusSession(durationMinutes: number, finishedAt: number) {
   try {
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     if (!user) return;
 
     const { error } = await supabase.from('focus_sessions').insert({
       user_id: user.id,
       duration_minutes: durationMinutes,
-      mode: mode,
-      created_at: new Date().toISOString(),
+      completed: true,
+      started_at: new Date(finishedAt - durationMinutes * MS_IN_MINUTE).toISOString(),
+      finished_at: new Date(finishedAt).toISOString(),
     });
 
     if (error) {
