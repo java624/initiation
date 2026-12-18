@@ -7,6 +7,8 @@ import {
   type TimerNotificationTexts,
 } from '@/shared/lib/notificationService';
 
+import { saveFocusSession } from './services/focusSession.api';
+
 export type { TimerMode };
 export type TimerStatus = 'idle' | 'running' | 'paused';
 
@@ -113,12 +115,18 @@ export const useTimerStore = create<TimerState>((set, get) => ({
     }
 
     // Час вийшов. Сповіщення вже спрацювало саме, скасовувати його не треба.
+    const finishedAt = Date.now();
+    const minutes = TIMER_DURATIONS[mode] / 60;
     set({
       status: 'idle',
       timeLeft: TIMER_DURATIONS[mode],
       targetEndTimestamp: null,
       notificationId: null,
-      lastCompleted: { mode, minutes: TIMER_DURATIONS[mode] / 60, at: Date.now() },
+      lastCompleted: { mode, minutes, at: finishedAt },
     });
+
+    if (mode === 'focus') {
+      void saveFocusSession(minutes, finishedAt);
+    }
   },
 }));
